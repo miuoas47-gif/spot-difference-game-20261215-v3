@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double Take — a spot-the-difference album</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"><span class="eye"></span><span class="eye twin"></span></div>
+      <div>
+        <h1>Double Take</h1>
+        <p id="tagline">The Lantern Keeper's album of almost-identical evenings</p>
+      </div>
+    </div>
+    <div id="hud" role="status" aria-label="Game status">
+      <div class="stat" id="stat-score"><label>Score</label><strong id="score">0</strong><small id="combo"></small></div>
+      <div class="stat" id="stat-left"><label>Differences left</label><strong id="left-count">5</strong><small id="found-pips"></small></div>
+      <div class="stat" id="stat-time"><label>Time</label><strong id="clock">2:30</strong><small id="time-note">before the lanterns dim</small></div>
+      <div class="stat" id="stat-hearts"><label>Mistakes</label><strong id="hearts">♥♥♥</strong><small>each costs 5 seconds</small></div>
+    </div>
+  </header>
+
+  <div id="timebar-wrap" aria-hidden="true"><div id="timebar"></div></div>
+
+  <nav id="level-strip" aria-label="Choose a scene"></nav>
+
+  <main id="stage">
+    <figure class="panel" id="panel-a-wrap">
+      <figcaption><span class="panel-name">Original</span><span class="panel-hint">click a difference</span></figcaption>
+      <div class="canvas-holder">
+        <canvas id="panel-a" width="1000" height="700" tabindex="0" aria-label="Original picture. Use arrow keys to move the reticle and Enter to mark a difference."></canvas>
+        <div class="fx-layer" id="fx-a"></div>
+      </div>
+    </figure>
+    <div id="versus" aria-hidden="true"><span>vs</span></div>
+    <figure class="panel" id="panel-b-wrap">
+      <figcaption><span class="panel-name">The twin</span><span class="panel-hint">something changed…</span></figcaption>
+      <div class="canvas-holder">
+        <canvas id="panel-b" width="1000" height="700" tabindex="0" aria-label="Twin picture. Use arrow keys to move the reticle and Enter to mark a difference."></canvas>
+        <div class="fx-layer" id="fx-b"></div>
+      </div>
+    </figure>
+    <div id="lens" aria-hidden="true"><canvas id="lens-canvas" width="220" height="220"></canvas><span>magnifier</span></div>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <div id="overlay-badge">✦</div>
+        <h2 id="overlay-title">Scene complete</h2>
+        <p id="overlay-body"></p>
+        <div id="overlay-stars" aria-label="Stars earned"></div>
+        <div id="overlay-actions">
+          <button id="overlay-primary" type="button">Next scene →</button>
+          <button id="overlay-secondary" type="button">Replay scene</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section id="below">
+    <div id="controls">
+      <button id="btn-hint" type="button">💡 Hint <span id="hint-count">(3)</span></button>
+      <button id="btn-pause" type="button">⏸ Pause</button>
+      <button id="btn-restart" type="button">↺ Restart</button>
+      <button id="btn-sound" type="button" aria-pressed="true">🔊 Sound on</button>
+      <span id="message" role="status" aria-live="polite">Find every difference before the lanterns dim.</span>
+    </div>
+    <div id="found-log-wrap">
+      <h2>Found so far</h2>
+      <ol id="found-log"><li class="empty">Nothing yet — trust your eyes, then doubt them.</li></ol>
+    </div>
+    <details id="howto">
+      <summary>How to play · keyboard &amp; magnifier</summary>
+      <ul>
+        <li><strong>Click / tap</strong> either picture where the twins disagree. A correct find rings both panels and names what changed.</li>
+        <li><strong>Move the mouse</strong> over a panel for a magnifier lens; hold <kbd>Shift</kbd> to pin it while you compare.</li>
+        <li><strong>Keyboard:</strong> <kbd>←↑↓→</kbd> move the reticle, <kbd>Enter</kbd> marks, <kbd>Tab</kbd> switches panel, <kbd>H</kbd> hint, <kbd>P</kbd> pause, <kbd>R</kbd> restart, <kbd>1</kbd>–<kbd>6</kbd> jump to a scene.</li>
+        <li>Fast finds build a <strong>combo multiplier</strong>. A wrong click costs 5 seconds and a heart; three hearts ends the scene.</li>
+        <li>Hints circle the neighbourhood of a remaining difference — never the exact spot — and cost 150 points.</li>
+        <li>Six scenes, 5 → 8 differences each. Finish them all for the Keeper's trophy and a final grade.</li>
+      </ul>
+    </details>
+  </section>
+  <footer>Double Take · an original spot-the-difference game · every scene painted in code, no images, works offline</footer>
+</div>
+<script src="scenes.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
